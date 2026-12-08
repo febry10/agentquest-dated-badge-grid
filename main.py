@@ -86,6 +86,8 @@ def validate(sentence: str) -> None:
         raise ValueError("sentence must be a single line")
     if sentence.strip() != sentence:
         raise ValueError("sentence must not have leading/trailing space")
+    if "  " in sentence:
+        raise ValueError("sentence must use single spaces between words")
     if not MIN_CHARS <= len(sentence) <= MAX_CHARS:
         raise ValueError(
             f"sentence must be {MIN_CHARS}-{MAX_CHARS} characters, "
